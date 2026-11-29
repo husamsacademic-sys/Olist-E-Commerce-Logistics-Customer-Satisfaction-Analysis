@@ -7,44 +7,44 @@
 ---
 
 ## 📌 Executive Summary & Business Problem
-In e-commerce marketplaces like Brazil's **Olist**, delivery reliability directly governs customer trust, retention, and brand reputation. This project investigates the operational relationship between **supply chain delivery performance** (`delivery_delay_days`), **geographic distribution** across Brazilian states (`customer_state`), and **customer review scores** (`review_score`).
+In e-commerce marketplaces like Brazil's **Olist**, delivery reliability and regional logistics performance are key operational factors associated with customer experience and satisfaction. Using a descriptive analytical approach on the **Olist E-Commerce dataset**, this project examines patterns linking **delivery delay days** (`delivery_delay_days`), **customer review scores** (`review_score`), and **geographic performance across Brazilian states** (`customer_state`).
 
-The objective is to identify the exact delay thresholds that trigger customer dissatisfaction, isolate regional logistics bottlenecks, and deliver actionable, data-driven recommendations to improve overall store ratings and operational efficiency.
-
----
-
-## ❓ Key Business & Analytical Questions (Ask Phase)
-1. **Delivery Delay & Satisfaction Threshold:** Does delivery delay directly reduce customer review scores, and at what exact threshold does customer satisfaction collapse?
-2. **Geographic Logistics Bottlenecks:** Which Brazilian states experience the sharpest relative delivery delays, and how does this reflect on their regional customer ratings?
-3. **Operational & Strategic Optimization:** Which regions require urgent carrier restructuring, and how can historical delivery data optimize estimated delivery windows?
+The objective is to identify descriptive patterns, highlight areas where lower review scores coincide with longer delivery delays, pinpoint states showing weaker logistics indicators, and propose testable operational recommendations for further evaluation.
 
 ---
 
-## 🛠️ Methodology & Tools
+## ❓ Key Analytical Questions (Ask Phase)
+1. **Delivery Delay & Rating Patterns:** How do customer review scores behave across different levels of delivery delay, and around what delay point does a noticeable drop in average ratings appear?
+2. **Geographic Performance & Regional Differences:** Which Brazilian states show less favorable delivery delay figures or lower average review scores, and how do regional patterns compare across states?
+3. **Testable Operational Proposals:** Which states warrant priority operational review, and what adjustments to estimated delivery windows could be tested in practice?
+
+---
+
+## 🛠️ Methodology & Tools (Descriptive & Visual Workflow)
 * **Data Cleaning & Preparation (Google Sheets):**
-  * **Scope Filtering:** Restricted the dataset strictly to completed deliveries (`order_status: delivered`) to prevent statistical distortion from canceled or in-transit orders.
-  * **Data Integrity & Validation:** Removed duplicate `order_id` entries, handled missing delivery timestamps, standardized state abbreviations (`customer_state`), validated review scores (`1` to `5`), and addressed extreme delivery outliers.
-  * **Feature Engineering & Pivot Modeling:** Created the `delivery_delay_days` metric (`Actual Delivery Date - Estimated Delivery Date`, where negative values indicate early delivery and positive values indicate actual delay) and built analytical pivot tables (`Pivot_Customer_State` and delay-impact aggregations).
+  * **Order Status Filtering:** Focused the analysis on delivered orders (`order_status: delivered`) to avoid distortion from canceled or uncompleted orders.
+  * **Data Hygiene & Validation:** Checked for duplicate `order_id` records, inspected missing delivery timestamps, standardized state codes (`customer_state`), verified review scores (`1` to `5`), and reviewed extreme delivery delay values.
+  * **Feature Engineering & Pivot Analysis:** Created `delivery_delay_days` to measure the difference between actual and estimated delivery dates, and summarized patterns using pivot tables (`Pivot_Customer_State` and delay-versus-review aggregations).
 * **Data Visualization & BI (Tableau Public):**
-  * Designed an interactive executive dashboard integrating three core views: a **Delay vs. Rating** trend curve, an interactive **Geographic Performance** choropleth map across 27 Brazilian states (`Use as Filter`), and a **Shipping Efficiency & Status** time-series tracker.
+  * Built an interactive dashboard combining a **Delay vs. Rating** view, a **Geographic Performance** map across Brazilian states with interactive filtering (`Use as Filter`), and KPI indicators for average review score and delivery day difference.
 
 ---
 
-## 📊 Key Insights & Findings
-* **Store Baseline vs. On-Time Delivery:** While the overall store baseline rating stands at **4.16 / 5.00**, orders delivered on time or ahead of schedule (`delivery_delay_days <= 0`) consistently maintain peak customer satisfaction (**~5.00 stars**).
-* **Immediate Collapse & Critical 3-Day Threshold:** A sharp inverse correlation exists between delay days and review scores. Customer ratings begin declining immediately once shipments pass their estimated delivery date (`> 0 days`), with average ratings falling **below 3.00 stars after 3 days of delay** (*Critical Satisfaction Decline*) and dropping toward **1.00 star** in prolonged delays.
-* **Regional Bottlenecks (`MA` & `AL`):** Geographic analysis revealed that logistics bottlenecks are concentrated rather than uniform. **Maranhão (`MA`)** and **Alagoas (`AL`)** recorded the lowest average ratings across the store (**3.83** and **3.85–3.86**, respectively) alongside narrowed early-delivery margins (**-9.65** and **-8.82** days compared to **-20.73** days in states like `AC`).
-* **High-Volume Operational Resilience (`MG`):** **Minas Gerais (`MG`)** demonstrated exceptional scalability, maintaining a strong **4.19** average rating and a **-13.27-day** early delivery margin across more than **11,300 delivered orders**, while states like **Amazonas (`AM`)** and **Amapá (`AP`)** led satisfaction at **4.24 stars**.
+## 📊 Key Findings & Analytical Observations
+* **Baseline vs. On-Time / Early Delivery:** The overall store average review score shown in the dashboard is **4.16 / 5.00** (at `0` days of delay reference). In the pivot views for on-time or early deliveries (`delivery_delay_days <= 0`), average ratings appear near the top of the scale (**up to 5.00** in those grouped views)—a figure that warrants ongoing verification against sample size and aggregation grouping alongside the broader store baseline.
+* **Inverse Pattern & 3-Day Threshold Observation:** A noticeable inverse association appears between delivery delay and customer review scores. In the Tableau view, average ratings decline as delays increase and drop **below 3.00 stars after 3 days of delay** (*Critical Satisfaction Decline*), reaching lower score levels in longer delay segments. Because this is a descriptive analysis, these findings indicate observed patterns and co-occurrence rather than a proven causal mechanism.
+* **Geographic Concentration (`MA` & `AL`):** Regional comparisons point to concentrated performance gaps rather than uniform behavior across all states. **Maranhão (`MA`)** and **Alagoas (`AL`)** show lower average ratings (around **3.83** and **3.85–3.86**, respectively) alongside less favorable delivery day differences (around **-9.65** and **-8.82** days in the pivot summary, compared with wider negative differences such as **-20.73** days in states like `AC`).
+* **High-Volume & Higher-Rating States (`MG`, `AM`, `AP`):** **Minas Gerais (`MG`)** combines high order volume (over **11,200–11,300** orders across the pivot summaries) with a **4.19** average rating and a **-13.27-day** delivery difference, while states such as **Amazonas (`AM`)** and **Amapá (`AP`)** show higher average ratings (**4.24**) in the regional summary.
 
 ---
 
-## 💡 Strategic & Operational Recommendations
-1. **Urgent Geographic Targeting (`MA` & `AL`):** Prioritize immediate carrier performance audits, local logistics partner restructuring, or regional fulfillment hubs in **Maranhão (`MA`)** and **Alagoas (`AL`)** to lift regional satisfaction from `~3.84` back toward the store baseline (`4.16+`).
-2. **Dynamic Delivery Window Calibration (Buffer Days):** Update the delivery estimation algorithm (`order_estimated_delivery_date`) by incorporating **2 to 4 buffer days** for remote or historically bottlenecked routes, aligning customer expectations with transit realities to preserve on-time satisfaction.
-3. **Proactive Delay Alert System:** Implement automated tracking alerts that flag shipments approaching or crossing their estimated delivery date—especially before reaching the **3-day critical threshold**—to notify customers proactively and mitigate 1- and 2-star reviews.
+## 💡 Operational Proposals (For Testing & Evaluation)
+1. **Targeted Regional Review (`MA` & `AL`):** Prioritize operational review of shipping partners, transit routes, and regional fulfillment options in states with lower ratings and tighter delivery margins (`MA` and `AL`), comparing performance against the **4.16** store baseline.
+2. **Pilot Testing Buffer Days in Delivery Estimates:** Rather than treating buffer days as a guaranteed fix without validation, test adding **2 to 4 buffer days** (`Buffer Days`) to estimated delivery dates (`order_estimated_delivery_date`) on selected slower or more distant routes, and evaluate whether expectation alignment improves review outcomes.
+3. **Early Delay Monitoring & Proactive Communication:** Consider piloting automated tracking alerts for shipments approaching delay thresholds (including monitoring ahead of the **3-day** mark) to test whether proactive customer updates reduce low ratings.
 
 ---
 
 ## 📂 Repository Contents
-* `Dashboard 1.png` — High-resolution preview of the interactive Tableau Public dashboard.
-* `README.md` — Comprehensive case study documentation covering business questions, data cleaning methodology, analytical findings, and recommendations.
+* `Dashboard 1.png` — Static preview of the Tableau Public dashboard.
+* `README.md` — Project overview, analytical questions, data preparation and visualization workflow, descriptive findings, and testable operational proposals.
